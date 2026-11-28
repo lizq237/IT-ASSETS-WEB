@@ -9,6 +9,8 @@ import InventoryPage from './pages/InventoryPage';
 import LoginPage from './pages/LoginPage';
 import NewInventoryItemPage from './pages/NewInventoryItemPage';
 import SuperAdminDashboard from './pages/SuperAdminDashboard';
+import TicketsKanbanPage from './pages/TicketsKanbanPage';
+import EmployeeTicketsPage from './pages/EmployeeTicketsPage';
 
 const ADMIN_PLACEHOLDERS = [
   { path: 'asignaciones',  title: 'Asignaciones',    roles: ['admin_ti', 'tecnico'] },
@@ -94,6 +96,18 @@ export default function App() {
               </ProtectedRoute>
             }
           />
+
+          <Route path="/admin/tickets" element={
+            <ProtectedRoute roles={['admin_ti', 'tecnico']}>
+              <TicketsKanbanPage />
+            </ProtectedRoute>
+          } />
+
+	  <Route path="/admin/mis-tickets" element={
+    		<ProtectedRoute roles={['responsable']}>
+      		<EmployeeTicketsPage />
+    		</ProtectedRoute>
+	      } />
 
           <Route path="*" element={<Navigate to="/login" replace />} />
         </Routes>

@@ -25,6 +25,8 @@ export const ADMIN_MENU = [
   { to: '/admin/categorias', label: 'Catálogos', icon: Tag, roles: ['admin_ti', 'tecnico', 'responsable'] },
   { to: '/admin/usuarios', label: 'Usuarios', icon: Users, roles: ['admin_ti'] },
   { to: '/admin/asignaciones', label: 'Asignaciones', icon: ClipboardCheck, roles: ['admin_ti', 'tecnico'] },
+  { to: '/admin/tickets', label: 'Tickets', icon: ClipboardList, roles: ['admin_ti', 'tecnico'] },
+  { to: '/admin/mis-tickets', label: 'Mis tickets', icon: ClipboardList, roles: ['responsable'] },
   { to: '/admin/mantenimiento', label: 'Mantenimiento', icon: Wrench, roles: ['admin_ti', 'tecnico'] },
   { to: '/admin/ajustes', label: 'Configuración', icon: Settings, roles: ['admin_ti'] },
 ];
