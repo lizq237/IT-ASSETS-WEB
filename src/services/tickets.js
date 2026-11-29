@@ -35,3 +35,10 @@ export async function createTicket(formData) {
     });
     return data;
 }
+
+export async function assignTicket(ticketId, technicianId){
+  const { data } = await api.patch(`/tickets/${ticketId}/assign`,{
+    technician_id: technicianId
+  });
+  return data;
+}
