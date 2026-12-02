@@ -15,20 +15,21 @@ export default function CustomSelect({ options, value, onChange, placeholder, Ic
 
     const selectedOption = options.find((opt) => opt.value === value);
 
-    return(
+    return (
         <div className="relative" ref={ref}>
         <button
             type="button"
             onClick={() => setIsOpen(!isOpen)}
-            className="w-full bg-white border border-slate-300 text-slate-700 text-sm rounded-lg focus:ring-4 focus:ring-orange-500/20 focus:border-orange-500 block pl-10 p-2.5 outline-none transition-all text-left flex items-center justify-between"
+            // Aquí está la magia: Si hay Icono, pone pl-10. Si no, pone pl-3.
+            className={`w-full bg-white border border-slate-300 text-slate-700 text-sm rounded-lg focus:ring-4 focus:ring-orange-500/20 focus:border-orange-500 block py-2.5 pr-3 outline-none transition-all text-left flex items-center justify-between ${Icon ? 'pl-10' : 'pl-3'}`}
         >
             <div className="flex items-center truncate">
             {Icon && <Icon className="w-4 h-4 text-slate-400 absolute left-3" />}
-            <span className={!selectedOption ? 'text-slate-400' : ''}>
+            <span className={`truncate ${!selectedOption ? 'text-slate-400' : ''}`}>
                 {selectedOption ? selectedOption.label : placeholder}
             </span>
             </div>
-            <ChevronDown className={`w-4 h-4 text-slate-400 transition-transform ${isOpen ? 'rotate-180' : ''}`} />
+            <ChevronDown className={`w-4 h-4 text-slate-400 transition-transform shrink-0 ${isOpen ? 'rotate-180' : ''}`} />
         </button>
 
         {isOpen && (
