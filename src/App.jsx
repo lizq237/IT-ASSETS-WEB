@@ -1,3 +1,4 @@
+import { Toaster } from 'react-hot-toast';
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import ProtectedRoute from './components/ProtectedRoute';
 import { AuthProvider } from './contexts/AuthContext';
@@ -5,12 +6,12 @@ import AdminCategorias from './pages/AdminCategorias';
 import AdminTIDashboard, { ADMIN_MENU } from './pages/AdminTIDashboard';
 import AdminUsuarios from './pages/AdminUsuarios';
 import ComingSoon from './pages/ComingSoon';
+import EmployeeTicketsPage from './pages/EmployeeTicketsPage';
 import InventoryPage from './pages/InventoryPage';
 import LoginPage from './pages/LoginPage';
 import NewInventoryItemPage from './pages/NewInventoryItemPage';
 import SuperAdminDashboard from './pages/SuperAdminDashboard';
 import TicketsKanbanPage from './pages/TicketsKanbanPage';
-import EmployeeTicketsPage from './pages/EmployeeTicketsPage';
 
 const ADMIN_PLACEHOLDERS = [
   { path: 'asignaciones',  title: 'Asignaciones',    roles: ['admin_ti', 'tecnico'] },
@@ -22,6 +23,7 @@ export default function App() {
   return (
     <BrowserRouter>
       <AuthProvider>
+        <Toaster position="top-right" />
         <Routes>
           <Route path="/" element={<Navigate to="/login" replace />} />
           <Route path="/login" element={<LoginPage />} />
