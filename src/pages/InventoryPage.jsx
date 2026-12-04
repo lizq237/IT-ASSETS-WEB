@@ -1,8 +1,9 @@
-import { AlertTriangle, Search, SlidersHorizontal, Trash2, UserPlus, X } from 'lucide-react';
+import { AlertTriangle, History, Search, SlidersHorizontal, Trash2, UserPlus, X } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
 import toast, { Toaster } from 'react-hot-toast';
 import { Link, useLocation } from 'react-router-dom';
 import DashboardLayout from '../components/layout/DashboardLayout';
+import AssetDetailsModal from '../components/AssetDetailsModal';
 import { useAuth } from '../contexts/AuthContext';
 import api from '../services/api';
 import { obtenerEquipos } from '../services/inventory';
@@ -16,6 +17,7 @@ export default function InventoryPage() {
   const [error, setError] = useState('');
   const [busqueda, setBusqueda] = useState('');
   const [orden, setOrden] = useState('reciente');
+  const [equipoFicha, setEquipoFicha] = useState(null);
   
   //Modales
   const [modalAbierto, setModalAbierto] = useState(false);
@@ -192,7 +194,7 @@ export default function InventoryPage() {
                             <button onClick={() => setEquipoAEliminar(equipo)} className="text-slate-300 hover:text-red-600 transition-colors p-1" title="Eliminar equipo"><Trash2 className="w-4 h-4" /></button>
                           </>
                         )}
-                        {user?.role === 'responsable' && <span className="text-slate-300 font-medium">—</span>}
+                        <button type="button" onClick={() => setEquipoFicha(equipo)} className="inline-flex items-center gap-1 whitespace-nowrap text-sm font-medium text-sysbase-orange hover:underline"><History className="h-4 w-4" />Ver ficha e historial</button>
                       </div>
                     </td>
                   </tr>
@@ -202,6 +204,8 @@ export default function InventoryPage() {
           </div>
         )}
       </div>
+
+      {equipoFicha && <AssetDetailsModal key={equipoFicha.id} asset={equipoFicha} onClose={() => setEquipoFicha(null)} />}
 
       {/* Modal de asignar */}
       {modalAbierto && (
