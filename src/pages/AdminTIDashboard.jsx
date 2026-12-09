@@ -14,6 +14,7 @@ import {
 } from 'lucide-react';
 import { useCallback, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
+import DashboardMetrics from '../components/dashboard/DashboardMetrics';
 import DashboardLayout from '../components/layout/DashboardLayout';
 import StatCard from '../components/layout/StatCard';
 import { useAuth } from '../contexts/AuthContext';
@@ -82,13 +83,44 @@ export default function AdminTIDashboard(){
         </div>
       )}
 
-      {/*Stats de equipos*/}
+      {/* Métricas del administrador; panel existente para los otros roles */}
+      {user?.role === 'admin_ti' ? (
+        <DashboardMetrics endpoint="/dashboard/stats" />
+      ) : (
       <div className="mb-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-        <StatCard label="Total de equipos" value={loading ? "..." : equipos.total} caption="registrados en la organización" Icon={Package} accent="orange" />
-        <StatCard label="Disponibles" value={loading ? "..." : equipos.disponibles} caption="listos para usarse" Icon={CheckCircle2} accent="emerald" />
-        <StatCard label="En mantenimiento" value={loading ? "..." : equipos.mantenimiento} caption="fuera de servicio" Icon={Wrench} />
-        <StatCard label="Dados de baja" value={loading ? "..." : equipos.baja} caption="en desuso" Icon={Trash2} accent="slate" />
-      </div>
+        <StatCard
+        label="Total de equipos"
+        value={loading ? '...' : equipos.total}
+        caption="registrados en la organización"
+        Icon={Package}
+        accent="orange"
+      />
+
+
+      <StatCard
+      label="Equipos activos"
+      value={loading ? '...' : equipos.disponibles}
+      caption="con estado activo"
+      Icon={CheckCircle2}
+      accent="emerald"
+      />
+
+      <StatCard
+      label="En mantenimiento"
+      value={loading ? '...' : equipos.mantenimiento}
+      caption="fuera de servicio"
+      Icon={Wrench}
+      />
+
+      <StatCard
+      label="Dados de baja"
+      value={loading ? '...' : equipos.baja}
+      caption="en desuso"
+      Icon={Trash2}
+      accent="slate"
+      />
+    </div>
+  )}
 
       {/*Stats de usuarios (solo en adminti)*/}
       {user?.role === 'admin_ti' && (

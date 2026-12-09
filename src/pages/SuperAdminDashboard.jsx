@@ -1,10 +1,10 @@
-import { Building2, Plus, Settings, ShieldCheck, Trash2, UserCog, Users } from 'lucide-react';
+import { Building2, Plus, Settings, ShieldCheck, Trash2, Users } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
 import RegisterForm from '../components/RegisterForm';
+import DashboardMetrics from '../components/dashboard/DashboardMetrics';
 import DashboardLayout from '../components/layout/DashboardLayout';
 import StatCard from '../components/layout/StatCard';
 import api from '../services/api';
-
 const MENU_ITEMS = [
     { to: '/super-admin', label: 'Dashboard', icon: Building2, end: true },
     { to: '/super-admin/organizaciones', label: 'Organizaciones', icon: Building2 },
@@ -91,8 +91,9 @@ export default function SuperAdminDashboard() {
         breadcrumb="Panel maestro"
         pageTitle="Bienvenido SuperAdmin de SysBase"
         >
+        <DashboardMetrics endpoint="/superadmin/stats" global />
         {/* Stats */}
-        <div className="mb-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mb-8 grid grid-cols-1 gap-5 sm:grid-cols-3">
             <StatCard
             label="Organizaciones"
             value={stats.totalOrgs}
@@ -114,12 +115,7 @@ export default function SuperAdminDashboard() {
             Icon={ShieldCheck}
             accent="emerald"
             />
-            <StatCard
-            label="Administradores TI"
-            value={stats.totalOrgs}
-            caption="uno por organización"
-            Icon={UserCog}
-            />
+
         </div>
 
         {/* Registro de nueva empresa */}
