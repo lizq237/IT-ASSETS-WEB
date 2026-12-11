@@ -5,6 +5,7 @@ import { AuthProvider } from './contexts/AuthContext';
 import AdminCategorias from './pages/AdminCategorias';
 import AdminTIDashboard, { ADMIN_MENU } from './pages/AdminTIDashboard';
 import AdminUsuarios from './pages/AdminUsuarios';
+import AuditLogsPage from './pages/AuditLogsPage';
 import ComingSoon from './pages/ComingSoon';
 import EmployeeTicketsPage from './pages/EmployeeTicketsPage';
 import InventoryPage from './pages/InventoryPage';
@@ -112,6 +113,8 @@ export default function App() {
 	      } />
 
           <Route path="*" element={<Navigate to="/login" replace />} />
+
+          <Route path="/admin/auditoria" element={<ProtectedRoute roles={['admin_ti']}><AuditLogsPage/></ProtectedRoute>}/>
         </Routes>
       </AuthProvider>
     </BrowserRouter>
