@@ -1,16 +1,17 @@
 import {
-  AlertTriangle,
-  CheckCircle2,
-  ClipboardCheck,
-  ClipboardList,
-  LayoutDashboard,
-  Package,
-  RefreshCw,
-  Settings,
-  Tag,
-  Trash2,
-  Users,
-  Wrench,
+    AlertTriangle,
+    CheckCircle2,
+    ClipboardCheck,
+    ClipboardList,
+    LayoutDashboard,
+    Package,
+    RefreshCw,
+    Settings,
+    ShieldAlert,
+    Tag,
+    Trash2,
+    Users,
+    Wrench,
 } from 'lucide-react';
 import { useCallback, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
@@ -30,6 +31,7 @@ export const ADMIN_MENU = [
   { to: '/admin/mis-tickets', label: 'Mis tickets', icon: ClipboardList, roles: ['responsable'] },
   { to: '/admin/mantenimiento', label: 'Mantenimiento', icon: Wrench, roles: ['admin_ti', 'tecnico'] },
   { to: '/admin/ajustes', label: 'Configuración', icon: Settings, roles: ['admin_ti'] },
+  {to: '/admin/auditoria', label: 'Auditoría', icon: ShieldAlert, roles: ['admin_ti']},
 ];
 
 export default function AdminTIDashboard(){
