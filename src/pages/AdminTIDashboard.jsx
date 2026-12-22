@@ -1,18 +1,4 @@
-import {
-    AlertTriangle,
-    CheckCircle2,
-    ClipboardCheck,
-    ClipboardList,
-    LayoutDashboard,
-    Package,
-    RefreshCw,
-    Settings,
-    ShieldAlert,
-    Tag,
-    Trash2,
-    Users,
-    Wrench,
-} from 'lucide-react';
+import { AlertTriangle, BarChart3, CheckCircle2, ClipboardCheck, ClipboardList, LayoutDashboard, Package, RefreshCw, Settings, ShieldAlert, Tag, Trash2, Users, Wrench } from 'lucide-react';
 import { useCallback, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import DashboardMetrics from '../components/dashboard/DashboardMetrics';
@@ -22,16 +8,17 @@ import { useAuth } from '../contexts/AuthContext';
 import api from '../services/api';
 
 export const ADMIN_MENU = [
-  { to: '/admin', label: 'Dashboard', icon: LayoutDashboard, end: true, roles: ['admin_ti', 'tecnico', 'responsable'] },
-  { to: '/admin/inventario', label: 'Inventario', icon: Package, roles: ['admin_ti', 'tecnico', 'responsable'] },
-  { to: '/admin/categorias', label: 'Catálogos', icon: Tag, roles: ['admin_ti', 'tecnico', 'responsable'] },
-  { to: '/admin/usuarios', label: 'Usuarios', icon: Users, roles: ['admin_ti'] },
-  { to: '/admin/asignaciones', label: 'Asignaciones', icon: ClipboardCheck, roles: ['admin_ti', 'tecnico'] },
-  { to: '/admin/tickets', label: 'Tickets', icon: ClipboardList, roles: ['admin_ti', 'tecnico'] },
-  { to: '/admin/mis-tickets', label: 'Mis tickets', icon: ClipboardList, roles: ['responsable'] },
-  { to: '/admin/mantenimiento', label: 'Mantenimiento', icon: Wrench, roles: ['admin_ti', 'tecnico'] },
-  { to: '/admin/ajustes', label: 'Configuración', icon: Settings, roles: ['admin_ti'] },
+  { to: '/admin', label: 'Dashboard', icon: LayoutDashboard, end: true, roles: ['admin_ti', 'tecnico', 'responsable']},
+  { to: '/admin/inventario', label: 'Inventario', icon: Package, roles: ['admin_ti', 'tecnico', 'responsable']},
+  { to: '/admin/categorias', label: 'Catálogos', icon: Tag, roles: ['admin_ti', 'tecnico', 'responsable']},
+  { to: '/admin/usuarios', label: 'Usuarios', icon: Users, roles: ['admin_ti']},
+  { to: '/admin/asignaciones', label: 'Asignaciones', icon: ClipboardCheck, roles: ['admin_ti', 'tecnico']},
+  { to: '/admin/tickets', label: 'Tickets', icon: ClipboardList, roles: ['admin_ti', 'tecnico']},
+  { to: '/admin/mis-tickets', label: 'Mis tickets', icon: ClipboardList, roles: ['responsable']},
+  { to: '/admin/mantenimiento', label: 'Mantenimiento', icon: Wrench, roles: ['admin_ti', 'tecnico']},
+  { to: '/admin/ajustes', label: 'Configuración', icon: Settings, roles: ['admin_ti']},
   {to: '/admin/auditoria', label: 'Auditoría', icon: ShieldAlert, roles: ['admin_ti']},
+  { to: '/admin/reportes', label: 'Reportes', icon: BarChart3, roles: ['admin_ti'] },
 ];
 
 export default function AdminTIDashboard(){
