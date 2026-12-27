@@ -11,6 +11,7 @@ import EmployeeTicketsPage from './pages/EmployeeTicketsPage';
 import InventoryPage from './pages/InventoryPage';
 import LoginPage from './pages/LoginPage';
 import NewInventoryItemPage from './pages/NewInventoryItemPage';
+import ReportsPage from './pages/ReportsPage';
 import SuperAdminDashboard from './pages/SuperAdminDashboard';
 import TicketsKanbanPage from './pages/TicketsKanbanPage';
 
@@ -115,6 +116,9 @@ export default function App() {
           <Route path="*" element={<Navigate to="/login" replace />} />
 
           <Route path="/admin/auditoria" element={<ProtectedRoute roles={['admin_ti']}><AuditLogsPage/></ProtectedRoute>}/>
+
+          <Route path="/admin/reportes"element={<ProtectedRoute roles={['admin_ti']}><ReportsPage/></ProtectedRoute>}/>
+
         </Routes>
       </AuthProvider>
     </BrowserRouter>
