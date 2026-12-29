@@ -101,6 +101,15 @@ export default function App() {
             }
           />
 
+          <Route
+            path="/admin/inventario/:id/editar"
+            element={
+              <ProtectedRoute roles={['admin_ti']}>
+                <NewInventoryItemPage />
+              </ProtectedRoute>
+            }
+          />
+
           <Route path="/admin/tickets" element={
             <ProtectedRoute roles={['admin_ti', 'tecnico']}>
               <TicketsKanbanPage />

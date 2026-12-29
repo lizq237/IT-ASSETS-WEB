@@ -1,9 +1,10 @@
 import { useEffect, useState } from 'react';
-import { AlertTriangle, CheckCircle2, ClipboardList, History, Package, RefreshCw, Trash2, UserPlus, Wrench } from 'lucide-react';
+import { AlertTriangle, CheckCircle2, ClipboardList, History, Package, Pencil, RefreshCw, Trash2, UserPlus, Wrench } from 'lucide-react';
 import { obtenerHistorialEquipo } from '../services/inventory';
 
 const tipos = {
   alta: { label: 'Alta', Icon: Package, color: 'bg-emerald-50 text-emerald-700 border-emerald-200' },
+  edicion: { label: 'Edición', Icon: Pencil, color: 'bg-sky-50 text-sky-700 border-sky-200' },
   asignacion: { label: 'Asignación', Icon: UserPlus, color: 'bg-blue-50 text-blue-700 border-blue-200' },
   transferencia: { label: 'Transferencia', Icon: UserPlus, color: 'bg-indigo-50 text-indigo-700 border-indigo-200' },
   activo: { label: 'Activo', Icon: CheckCircle2, color: 'bg-emerald-50 text-emerald-700 border-emerald-200' },

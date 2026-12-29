@@ -1,6 +1,6 @@
-import { AlertTriangle, History, Search, SlidersHorizontal, Trash2, UserPlus, X } from 'lucide-react';
+import { AlertTriangle, History, Pencil, Search, SlidersHorizontal, Trash2, UserPlus, X } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
-import toast, { Toaster } from 'react-hot-toast';
+import toast from 'react-hot-toast';
 import { Link, useLocation } from 'react-router-dom';
 import DashboardLayout from '../components/layout/DashboardLayout';
 import AssetDetailsModal from '../components/AssetDetailsModal';
@@ -25,21 +25,31 @@ export default function InventoryPage() {
   const [usuarios, setUsuarios] = useState([]);
   const [usuarioAsignar, setUsuarioAsignar] = useState('');
   const [asignando, setAsignando] = useState(false);
-  const [modalEstadoAbierto, setModalEstadoAbierto] = useState(false);
-  const [nuevoEstado, setNuevoEstado] = useState('');
-  const [actualizandoEstado, setActualizandoEstado] = useState(false);
+  const [revision, setRevision] = useState(0);
   const [equipoAEliminar, setEquipoAEliminar] = useState(null);
   const [eliminando, setEliminando] = useState(false);
 
-  const cargarEquipos = () => {
+  function cargarEquipos() {
     setCargando(true);
-    obtenerEquipos()
-      .then((data) => setEquipos(Array.isArray(data) ? data : (data?.data || [])))
-      .catch(() => setError('No se pudieron cargar los equipos.'))
-      .finally(() => setCargando(false));
-  };
+    setError('');
+    setRevision(n => n + 1);
+  }
 
-  useEffect(() => { cargarEquipos(); }, []);
+  useEffect(() => {
+    const controller = new AbortController();
+    const { signal } = controller;
+    obtenerEquipos(signal)
+      .then(data => {
+        if (!signal.aborted) setEquipos(Array.isArray(data) ? data : (data?.data || []));
+      })
+      .catch(() => {
+        if (!signal.aborted) setError('No se pudieron cargar los equipos.');
+      })
+      .finally(() => {
+        if (!signal.aborted) setCargando(false);
+      });
+    return () => controller.abort();
+  }, [revision]);
 
   const equiposFiltrados = useMemo(() => {
     let res = equipos.filter(eq => 
@@ -69,18 +79,6 @@ export default function InventoryPage() {
       toast.success(equipoSeleccionado.assigned_user_id ? 'Transferencia exitosa.' : 'Equipo asignado correctamente.');
       setModalAbierto(false); cargarEquipos();
     } catch (err) { toast.error(err.response?.data?.message || 'Error al asignar.'); } finally { setAsignando(false); }
-  };
-
-  const abrirModalEstado = (equipo) => {
-    setEquipoSeleccionado(equipo); setNuevoEstado(equipo.status); setModalEstadoAbierto(true);
-  };
-
-  const manejarCambioEstado = async (e) => {
-    e.preventDefault(); setActualizandoEstado(true);
-    try {
-      await api.patch(`/assets/${equipoSeleccionado.id}/status`, { status: nuevoEstado });
-      toast.success('Estado actualizado correctamente.'); setModalEstadoAbierto(false); cargarEquipos();
-    } catch (err) { toast.error(err.response?.data?.message || 'Error al actualizar.'); } finally { setActualizandoEstado(false); }
   };
 
   const confirmarEliminacion = async () => {
@@ -113,7 +111,6 @@ export default function InventoryPage() {
 
   return(
     <DashboardLayout items={ADMIN_MENU} brandLabel="Administrador de TI" breadcrumb="Gestión de activos" pageTitle="Inventario de equipos">
-      <Toaster position="top-right" reverseOrder={false}/>
       
       <div className="rounded-xl border border-slate-200 bg-white shadow-sm">
         <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-100 p-5">
@@ -188,6 +185,13 @@ export default function InventoryPage() {
                       <div className="flex items-center justify-end gap-3">
                         {user?.role === 'admin_ti' && (
                           <>
+                            <Link
+                              to={`/admin/inventario/${equipo.id}/editar`}
+                              aria-label={`Editar equipo ${equipo.code}`}
+                              className="inline-flex items-center gap-1 rounded px-1 py-1 text-sm font-medium text-slate-600 hover:text-orange-600 focus-visible:ring-2 focus-visible:ring-orange-500"
+                            >
+                              <Pencil className="h-4 w-4" aria-hidden="true" /> Editar
+                            </Link>
                             {equipo.status === 'activo' && (
                               <button onClick={() => abrirModalAsignar(equipo)} className={`inline-flex items-center gap-1 text-sm font-medium ${equipo.assigned_user_id ? 'text-blue-500 hover:text-blue-700' : 'text-orange-500 hover:text-orange-700'}`}><UserPlus className="w-4 h-4" />{equipo.assigned_user_id ? 'Transferir' : 'Asignar'}</button>
                             )}
